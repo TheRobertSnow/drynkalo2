@@ -1,0 +1,58 @@
+[gd_scene load_steps=4 format=3 uid="uid://bkt1dkbxr5bdv"]
+
+[ext_resource type="Script" uid="uid://cq85mvc02n8gx" path="res://scripts/managers/rulette_wheel/spin_wheel_manager.gd" id="1_t2etn"]
+[ext_resource type="Script" uid="uid://c7iriewq365bu" path="res://scripts/controllers/rulette_wheel/procedural_wheel.gd" id="2_jdxhc"]
+
+[sub_resource type="SystemFont" id="SystemFont_jdxhc"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_t2etn")
+
+[node name="WheelArea" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Wheel" type="Control" parent="WheelArea"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_jdxhc")
+label_font = SubResource("SystemFont_jdxhc")
+
+[node name="PointerSprite" type="TextureRect" parent="WheelArea"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="UI" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -95.0
+offset_top = -82.0
+offset_right = 95.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="ResultLabel" type="Label" parent="UI"]
+layout_mode = 2
+
+[node name="SpinBtn" type="Button" parent="UI"]
+layout_mode = 2
+text = "SPIN THE WHEEL!"

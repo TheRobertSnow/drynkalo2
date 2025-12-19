@@ -1,0 +1,274 @@
+[gd_scene load_steps=11 format=3 uid="uid://d07ldh0akrnse"]
+
+[ext_resource type="Script" uid="uid://iye1kn8uryje" path="res://scripts/managers/horse_racing/race_manager.gd" id="1_kmh5w"]
+[ext_resource type="Script" uid="uid://pkgjkx2hdc2x" path="res://scripts/controllers/pause_menu_controller.gd" id="2_kmh5w"]
+[ext_resource type="PackedScene" uid="uid://ctgw18ghs30he" path="res://scenes/horse_racing/sleipnir.tscn" id="2_o83al"]
+[ext_resource type="PackedScene" uid="uid://gv0us1tmmkxa" path="res://scenes/horse_racing/sir_trots_a_lot.tscn" id="3_enkxi"]
+[ext_resource type="Script" uid="uid://b4pwyd2qn1vl5" path="res://scripts/managers/horse_racing/new_betting_manager.gd" id="3_wk6ow"]
+[ext_resource type="PackedScene" uid="uid://o46pc65xyiwi" path="res://scenes/horse_racing/hneggur.tscn" id="4_00pvk"]
+[ext_resource type="PackedScene" uid="uid://dcbesuwmdeyuh" path="res://scenes/horse_racing/godsognin.tscn" id="5_ys11p"]
+[ext_resource type="PackedScene" uid="uid://dnmnvw7g2vfi3" path="res://scenes/horse_racing/hol_horse.tscn" id="6_v6v63"]
+[ext_resource type="Script" uid="uid://c3q8kvm87x6la" path="res://scripts/managers/horse_racing/drink_distributer.gd" id="13_llhe0"]
+[ext_resource type="Script" uid="uid://cy8r7ol2u5a53" path="res://scripts/controllers/horse_racing/result_list_controller.gd" id="14_50m3u"]
+
+[node name="HorseRace" type="Node" node_paths=PackedStringArray("start_btn", "betting_manager", "drink_distributer")]
+script = ExtResource("1_kmh5w")
+start_btn = NodePath("StartBtn")
+betting_manager = NodePath("NewBettingScreen")
+drink_distributer = NodePath("FinishScreen")
+
+[node name="Background" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Background"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.5136779, 1, 0.4817497, 1)
+
+[node name="Track" type="Node2D" parent="."]
+
+[node name="StartingPoints" type="Node2D" parent="Track"]
+
+[node name="Point1" type="Node2D" parent="Track/StartingPoints"]
+position = Vector2(160, 100)
+
+[node name="Horse" parent="Track/StartingPoints/Point1" instance=ExtResource("2_o83al")]
+
+[node name="Point2" type="Node2D" parent="Track/StartingPoints"]
+position = Vector2(160, 200)
+
+[node name="Horse" parent="Track/StartingPoints/Point2" instance=ExtResource("3_enkxi")]
+
+[node name="Point3" type="Node2D" parent="Track/StartingPoints"]
+position = Vector2(160, 300)
+
+[node name="Horse" parent="Track/StartingPoints/Point3" instance=ExtResource("4_00pvk")]
+
+[node name="Point4" type="Node2D" parent="Track/StartingPoints"]
+position = Vector2(160, 400)
+
+[node name="Horse" parent="Track/StartingPoints/Point4" instance=ExtResource("5_ys11p")]
+
+[node name="Point5" type="Node2D" parent="Track/StartingPoints"]
+position = Vector2(160, 500)
+
+[node name="Horse" parent="Track/StartingPoints/Point5" instance=ExtResource("6_v6v63")]
+
+[node name="StartBtn" type="Button" parent="."]
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Start Race"
+
+[node name="NewBettingScreen" type="Control" parent="." node_paths=PackedStringArray("horse_list_container", "player_list_container", "bet_panel_name_label", "bet_panel_horse_label", "bet_panel_stake_label")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_wk6ow")
+horse_list_container = NodePath("HorseList")
+player_list_container = NodePath("PlayerList")
+bet_panel_name_label = NodePath("BetPanel/NameLabel")
+bet_panel_horse_label = NodePath("BetPanel/SelectedHorseLable")
+bet_panel_stake_label = NodePath("BetPanel/SelectedStakeLabel")
+
+[node name="ColorRect" type="ColorRect" parent="NewBettingScreen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.39688927, 0.39688927, 0.39688924, 1)
+
+[node name="Hint" type="Label" parent="NewBettingScreen"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -224.5
+offset_top = -23.0
+offset_right = 224.5
+grow_horizontal = 2
+grow_vertical = 0
+text = "Enter: Confirm | Esc: Skip | ←/→: Type/Stake | ↑/↓: Horse"
+
+[node name="HorseList" type="VBoxContainer" parent="NewBettingScreen"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 191.0
+offset_top = -139.5
+offset_right = 404.0
+offset_bottom = 139.5
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="PlayerList" type="HBoxContainer" parent="NewBettingScreen"]
+layout_mode = 0
+offset_left = 182.0
+offset_top = 513.0
+offset_right = 956.0
+offset_bottom = 553.0
+theme_override_constants/separation = 10
+
+[node name="BetPanel" type="Control" parent="NewBettingScreen"]
+anchors_preset = 0
+offset_left = 694.0
+offset_top = 181.0
+offset_right = 916.0
+offset_bottom = 428.0
+
+[node name="Panel" type="Panel" parent="NewBettingScreen/BetPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NameLabel" type="Label" parent="NewBettingScreen/BetPanel"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 8.0
+offset_right = 215.0
+offset_bottom = 31.0
+text = "Player"
+
+[node name="HorseLabel" type="Label" parent="NewBettingScreen/BetPanel"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 55.0
+offset_right = 62.0
+offset_bottom = 78.0
+text = "Horse:"
+
+[node name="SelectedHorseLable" type="Label" parent="NewBettingScreen/BetPanel"]
+layout_mode = 0
+offset_left = 78.0
+offset_top = 55.0
+offset_right = 186.0
+offset_bottom = 78.0
+
+[node name="StakeLabel" type="Label" parent="NewBettingScreen/BetPanel"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 92.0
+offset_right = 54.0
+offset_bottom = 115.0
+text = "Stake:"
+
+[node name="SelectedStakeLabel" type="Label" parent="NewBettingScreen/BetPanel"]
+layout_mode = 0
+offset_left = 78.0
+offset_top = 92.0
+offset_right = 188.0
+offset_bottom = 115.0
+
+[node name="FinishScreen" type="Control" parent="." node_paths=PackedStringArray("result_list")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("13_llhe0")
+result_list = NodePath("GridContainer")
+
+[node name="ColorRect" type="ColorRect" parent="FinishScreen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.39688927, 0.39688927, 0.39688924, 1)
+
+[node name="Label" type="Label" parent="FinishScreen"]
+layout_mode = 0
+offset_left = 520.0
+offset_top = 50.0
+offset_right = 572.0
+offset_bottom = 73.0
+text = "FINISH"
+
+[node name="GridContainer" type="Control" parent="FinishScreen" node_paths=PackedStringArray("player_list", "horse_list")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -232.5
+offset_top = -220.5
+offset_right = 232.5
+offset_bottom = 220.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("14_50m3u")
+player_list = NodePath("ResultList")
+horse_list = NodePath("HorseList")
+
+[node name="ResultList" type="VBoxContainer" parent="FinishScreen/GridContainer"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -171.0
+offset_bottom = 50.0
+grow_horizontal = 0
+
+[node name="HorseList" type="VBoxContainer" parent="FinishScreen/GridContainer"]
+layout_mode = 1
+offset_right = 161.0
+offset_bottom = 296.0
+
+[node name="Label2" type="Label" parent="FinishScreen"]
+layout_mode = 0
+offset_left = 504.0
+offset_top = 545.0
+offset_right = 611.0
+offset_bottom = 568.0
+text = "Restart: Enter"
+
+[node name="PauseMenu" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_kmh5w")
+
+[node name="ButonContainer" type="VBoxContainer" parent="PauseMenu"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -102.0
+offset_top = -133.5
+offset_right = 102.0
+offset_bottom = 133.5
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="MainMenuBtn" type="Button" parent="PauseMenu/ButonContainer"]
+layout_mode = 2
+text = "Main Menu"

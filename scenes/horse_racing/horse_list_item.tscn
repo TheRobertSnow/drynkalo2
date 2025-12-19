@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://6qiyrt22djkl"]
+
+[ext_resource type="Texture2D" uid="uid://dsea4711ttyn5" path="res://resources/textures/horse.png" id="1_0odjc"]
+
+[node name="HorseListItem" type="HBoxContainer"]
+theme_override_constants/separation = 10
+
+[node name="HorseIcon" type="TextureRect" parent="."]
+layout_mode = 2
+texture = ExtResource("1_0odjc")
+
+[node name="HorseName" type="Label" parent="."]
+layout_mode = 2
+text = "Nafn"

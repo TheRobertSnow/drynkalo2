@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://gv0us1tmmkxa"]
+
+[ext_resource type="Texture2D" uid="uid://dplcf2rd12plb" path="res://resources/textures/red_horse.png" id="1_jpq3v"]
+[ext_resource type="Script" uid="uid://bv60q1hlkww7o" path="res://scripts/controllers/horse_racing/horse_controller.gd" id="2_kbgvh"]
+
+[node name="Horse" type="Sprite2D" groups=["HORSES"]]
+scale = Vector2(2, 2)
+texture = ExtResource("1_jpq3v")
+script = ExtResource("2_kbgvh")
+horse_id = 2
+horse_name = "Sir Trots A Lot"
+horse_texture = ExtResource("1_jpq3v")

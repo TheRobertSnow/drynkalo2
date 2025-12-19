@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://o46pc65xyiwi"]
+
+[ext_resource type="Texture2D" uid="uid://4gwai4auvl61" path="res://resources/textures/green_horse.png" id="1_voyyc"]
+[ext_resource type="Script" uid="uid://bv60q1hlkww7o" path="res://scripts/controllers/horse_racing/horse_controller.gd" id="2_w865h"]
+
+[node name="Horse" type="Sprite2D" groups=["HORSES"]]
+scale = Vector2(2, 2)
+texture = ExtResource("1_voyyc")
+script = ExtResource("2_w865h")
+horse_id = 3
+horse_name = "Hneggur"
+horse_texture = ExtResource("1_voyyc")

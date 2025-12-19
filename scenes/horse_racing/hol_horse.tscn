@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://dnmnvw7g2vfi3"]
+
+[ext_resource type="Texture2D" uid="uid://f8xrcnfryl7" path="res://resources/textures/purple_horse.png" id="1_6cxt0"]
+[ext_resource type="Script" uid="uid://bv60q1hlkww7o" path="res://scripts/controllers/horse_racing/horse_controller.gd" id="2_hyg3s"]
+
+[node name="Horse" type="Sprite2D" groups=["HORSES"]]
+scale = Vector2(2, 2)
+texture = ExtResource("1_6cxt0")
+script = ExtResource("2_hyg3s")
+horse_id = 5
+horse_name = "Hol Horse"
+horse_texture = ExtResource("1_6cxt0")

@@ -1,0 +1,196 @@
+[gd_scene load_steps=3 format=3 uid="uid://cx51xrmeqorr2"]
+
+[ext_resource type="Script" uid="uid://ch0qfuqhd0bk5" path="res://scripts/managers/horse_racing/betting_manager.gd" id="1_0jrjd"]
+[ext_resource type="Texture2D" uid="uid://dsea4711ttyn5" path="res://resources/textures/horse.png" id="2_vkm6m"]
+
+[node name="BettingScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0jrjd")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.4506483, 0.4506483, 0.45064825, 1)
+
+[node name="HorsesPanel" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 164.0
+offset_top = 126.0
+offset_right = 531.0
+offset_bottom = 449.0
+alignment = 1
+
+[node name="HorseRow1" type="HBoxContainer" parent="HorsesPanel"]
+layout_mode = 2
+
+[node name="HorseIcon" type="TextureRect" parent="HorsesPanel/HorseRow1"]
+layout_mode = 2
+texture = ExtResource("2_vkm6m")
+
+[node name="HorseLabel" type="Label" parent="HorsesPanel/HorseRow1"]
+layout_mode = 2
+text = "Brown"
+
+[node name="WinLabel" type="Label" parent="HorsesPanel/HorseRow1"]
+layout_mode = 2
+text = "Win Label"
+
+[node name="PlaceLabel" type="Label" parent="HorsesPanel/HorseRow1"]
+layout_mode = 2
+
+[node name="ShowLabel" type="Label" parent="HorsesPanel/HorseRow1"]
+layout_mode = 2
+text = "Show Label"
+
+[node name="HorseRow2" type="HBoxContainer" parent="HorsesPanel"]
+layout_mode = 2
+
+[node name="HorseIcon" type="TextureRect" parent="HorsesPanel/HorseRow2"]
+layout_mode = 2
+texture = ExtResource("2_vkm6m")
+
+[node name="HorseLabel" type="Label" parent="HorsesPanel/HorseRow2"]
+layout_mode = 2
+text = "Brown"
+
+[node name="WinLabel" type="Label" parent="HorsesPanel/HorseRow2"]
+layout_mode = 2
+text = "Win Label"
+
+[node name="PlaceLabel" type="Label" parent="HorsesPanel/HorseRow2"]
+layout_mode = 2
+
+[node name="ShowLabel" type="Label" parent="HorsesPanel/HorseRow2"]
+layout_mode = 2
+text = "Show Label"
+
+[node name="HorseRow3" type="HBoxContainer" parent="HorsesPanel"]
+layout_mode = 2
+
+[node name="HorseIcon" type="TextureRect" parent="HorsesPanel/HorseRow3"]
+layout_mode = 2
+texture = ExtResource("2_vkm6m")
+
+[node name="HorseLabel" type="Label" parent="HorsesPanel/HorseRow3"]
+layout_mode = 2
+text = "Brown"
+
+[node name="WinLabel" type="Label" parent="HorsesPanel/HorseRow3"]
+layout_mode = 2
+text = "Win Label"
+
+[node name="PlaceLabel" type="Label" parent="HorsesPanel/HorseRow3"]
+layout_mode = 2
+
+[node name="ShowLabel" type="Label" parent="HorsesPanel/HorseRow3"]
+layout_mode = 2
+text = "Show Label"
+
+[node name="HorseRow4" type="HBoxContainer" parent="HorsesPanel"]
+layout_mode = 2
+
+[node name="HorseIcon" type="TextureRect" parent="HorsesPanel/HorseRow4"]
+layout_mode = 2
+texture = ExtResource("2_vkm6m")
+
+[node name="HorseLabel" type="Label" parent="HorsesPanel/HorseRow4"]
+layout_mode = 2
+text = "Brown"
+
+[node name="WinLabel" type="Label" parent="HorsesPanel/HorseRow4"]
+layout_mode = 2
+text = "Win Label"
+
+[node name="PlaceLabel" type="Label" parent="HorsesPanel/HorseRow4"]
+layout_mode = 2
+
+[node name="ShowLabel" type="Label" parent="HorsesPanel/HorseRow4"]
+layout_mode = 2
+text = "Show Label"
+
+[node name="HorseRow5" type="HBoxContainer" parent="HorsesPanel"]
+layout_mode = 2
+
+[node name="HorseIcon" type="TextureRect" parent="HorsesPanel/HorseRow5"]
+layout_mode = 2
+texture = ExtResource("2_vkm6m")
+
+[node name="HorseLabel" type="Label" parent="HorsesPanel/HorseRow5"]
+layout_mode = 2
+text = "Brown"
+
+[node name="WinLabel" type="Label" parent="HorsesPanel/HorseRow5"]
+layout_mode = 2
+text = "Win Label"
+
+[node name="PlaceLabel" type="Label" parent="HorsesPanel/HorseRow5"]
+layout_mode = 2
+
+[node name="ShowLabel" type="Label" parent="HorsesPanel/HorseRow5"]
+layout_mode = 2
+text = "Show Label"
+
+[node name="BetPanel" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 570.0
+offset_top = 111.0
+offset_right = 985.0
+offset_bottom = 547.0
+
+[node name="PlayerHeader" type="HBoxContainer" parent="BetPanel"]
+layout_mode = 2
+
+[node name="PlayerName" type="Label" parent="BetPanel/PlayerHeader"]
+layout_mode = 2
+
+[node name="PlayerBankroll" type="Label" parent="BetPanel/PlayerHeader"]
+layout_mode = 2
+
+[node name="BetTypeSelector" type="HBoxContainer" parent="BetPanel"]
+layout_mode = 2
+
+[node name="HorseSelector" type="VBoxContainer" parent="BetPanel"]
+layout_mode = 2
+
+[node name="SelectedHorseLabel" type="Label" parent="BetPanel/HorseSelector"]
+layout_mode = 2
+
+[node name="StakeSelector" type="HBoxContainer" parent="BetPanel"]
+layout_mode = 2
+
+[node name="StakeLabel" type="Label" parent="BetPanel/StakeSelector"]
+layout_mode = 2
+
+[node name="ConfirmRow" type="HBoxContainer" parent="BetPanel"]
+layout_mode = 2
+
+[node name="ConfirmHintLabel" type="Label" parent="BetPanel/ConfirmRow"]
+layout_mode = 2
+
+[node name="PlayerStrip" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 175.0
+offset_top = 543.0
+offset_right = 992.0
+offset_bottom = 610.0
+
+[node name="PlayerChip" type="VBoxContainer" parent="PlayerStrip"]
+layout_mode = 2
+
+[node name="PlayerName" type="Label" parent="PlayerStrip/PlayerChip"]
+layout_mode = 2
+
+[node name="PlayerBankroll" type="Label" parent="PlayerStrip/PlayerChip"]
+layout_mode = 2
+
+[node name="PlayerStatus" type="Label" parent="PlayerStrip/PlayerChip"]
+layout_mode = 2
